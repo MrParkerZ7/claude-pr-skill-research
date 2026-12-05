@@ -1,0 +1,8 @@
+name: pr-skill-research
+description: The pr-skill research test bed on AWS - the API on one EC2 instance, the web app in S3, CloudFront in front of both
+runtime:
+  name: nodejs
+  options:
+    packagemanager: pnpm
+    # Node runs index.ts itself (type stripping), so no TypeScript compiler runs inside Pulumi.
+    typescript: false

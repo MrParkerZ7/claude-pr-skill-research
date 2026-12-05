@@ -29,6 +29,16 @@ The web half needs Node 24 (`web/.nvmrc`; `web/package.json` accepts `^22.22.2 |
 
 Both servers forward `/api` and `/actuator` to the API at `http://localhost:8080`; set `API_ORIGIN` to point them elsewhere. The web gates are never lowered: ESLint and Prettier clean, strict TypeScript, and 100% statement, branch, function and line coverage.
 
+The Pulumi program in `infra/pulumi/` takes the same Node and pnpm, and its own lockfile; run these from the repository root:
+
+| What | Command |
+|---|---|
+| Install from the lockfile | `pnpm --dir infra/pulumi install --frozen-lockfile` |
+| Every infra gate | `pnpm --dir infra/pulumi run verify` (lint, format check, type check, tests at 100% coverage, against Pulumi's mock runtime) |
+| See what a deploy would change | `pulumi preview`, in `infra/pulumi`, after `./gradlew :api:bootJar` and `pnpm --dir web run build` |
+
+`pulumi up` creates AWS resources that cost money: it runs only on the owner's word. The stack settings (`Pulumi.<stack>.yaml`) are git-ignored, since `allowedCidrs` holds the owner's address.
+
 CI = `.github/workflows/ci.yml`; the same commands run locally.
 
 ## Layout
@@ -37,6 +47,7 @@ CI = `.github/workflows/ci.yml`; the same commands run locally.
 |---|---|
 | `api/` | the Spring Boot WebFlux service, Kotlin, package `io.github.mrparkerz7.prskill.api` |
 | `web/` | the React + TypeScript app (Vite, Vitest, pnpm), built from `web/package.json` and its lockfile |
+| `infra/pulumi/` | the Pulumi program (TypeScript) that deploys the app to AWS: EC2 for the API, S3 for the web build, CloudFront in front |
 | `gradle/libs.versions.toml` | every plugin and library version; no version literal in a `*.gradle.kts` file |
 | `contracts/` | shared fixtures the API tests read (a test input; created by the tickets that need it) |
 | `docs/` | a separate private repository, nested and ignored here; see the README |
