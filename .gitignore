@@ -22,8 +22,5 @@ coverage/
 🚫ignore/
 🚫*
 
-# Pulumi stack settings: they hold the allowed viewer addresses, which stay on the machine that deploys
-infra/pulumi/Pulumi.*.yaml
-
 # the docs repo (docs layout v2) is its own git repo
 /docs/
