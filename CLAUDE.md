@@ -1,6 +1,6 @@
 # claude-pr-skill-research
 
-A test bed for the `soft-pr-*` skills (`pr-create`, `pr-update`, `pr-review`, `pr-review-deep`, `pr-resolve`). It holds a Kotlin Spring Boot WebFlux API in `api/` and a React + TypeScript app in `web/`. Work lands on `dev`; `main` moves only through a pull request.
+A test bed for the `soft-pr-*` skills (`pr-create`, `pr-update`, `pr-review`, `pr-review-deep`, `pr-resolve`). It holds a Kotlin Spring Boot WebFlux API in `api/` and a React + TypeScript app in `web/`. Branches follow one flow, `feature/*` → `dev` → `uat` → `main`; `main` moves only through a pull request.
 
 ## Commands
 
@@ -43,7 +43,8 @@ CI = `.github/workflows/ci.yml`; the same commands run locally.
 
 ## Rules
 
-- Commit subjects are `T-NNN: <summary>`, one per ticket, pushed to `dev`.
+- Branch flow: `feature/*` → `dev` → `uat` → `main`. Work is committed on a `feature/<name>` branch cut from `dev` and merged into `dev`; `dev` is promoted to `uat`, and `uat` to `main`.
+- Commit subjects are `T-NNN: <summary>`, one per ticket.
 - This repository is public: no machine paths, no secrets and no private ticket text in any file here.
 - Line endings are LF (`.gitattributes`), except `*.bat` and `*.cmd`.
 - Runtime settings are in `api/src/main/resources/application.yml`.
