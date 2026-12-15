@@ -479,6 +479,8 @@ export function createStack(
         limitAmount: monthlyUsd.toFixed(2),
         limitUnit: 'USD',
         timeUnit: 'MONTHLY',
+        // This filter matches no spend until `project` is activated as a cost allocation tag in AWS Billing, by hand (in
+        // an organization, from the management account). AWS lists a new tag key some hours after its first use.
         costFilters: [{ name: 'TagKeyValue', values: [`user:project$${PROJECT}`] }],
         // Gross cost: an account's credits would otherwise hide a flood until they ran out.
         costTypes: { includeCredit: false, includeRefund: false },
